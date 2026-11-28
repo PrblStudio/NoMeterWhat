@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoMeterWhat 使用說明書</title>
+<style>
+:root{--bg:#fbf9fd;--fg:#231a30;--sub:#6b5f7d;--card:#fff;--line:#e4dcee;--acc:#8a2f7a;--warn:#c0392b;--code:#f2ecf8}
+@media (prefers-color-scheme:dark){:root{--bg:#120a1c;--fg:#ece6f4;--sub:#a99bbd;--card:#1b1128;--line:#2e2040;--acc:#ff9f43;--warn:#ff6b6b;--code:#241636}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Segoe UI","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+header{padding:28px 0 8px}
+h1{font-size:30px;margin:0 0 4px}
+.tag{color:var(--sub);margin:0}
+h2{font-size:22px;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--acc)}
+p,li{margin:6px 0}
+nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:18px 0}
+nav ol{margin:6px 0;padding-left:22px;columns:2}
+a{color:var(--acc)}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:13px Consolas,monospace}
+code{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card);border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+th{background:var(--code)}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{border-left-color:var(--warn)}
+@media (max-width:640px){nav ol{columns:1}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>NoMeterWhat 使用說明書</h1>
+<p class="tag">Meters, no matter what. · by Prbl Studio · v1.0.0 · <a href="NMW_Manual_en.html">English</a></p>
+</header>
+
+<nav><strong>目錄</strong>
+<ol>
+<li><a href="#install">安裝</a></li>
+<li><a href="#start">快速上手</a></li>
+<li><a href="#window">視窗與操作</a></li>
+<li><a href="#source">選擇音訊來源</a></li>
+<li><a href="#daw">搭配 DAW（Ableton 等）</a></li>
+<li><a href="#modules">各模組說明</a></li>
+<li><a href="#loudness">響度怎麼看</a></li>
+<li><a href="#record">錄音與剪輯</a></li>
+<li><a href="#settings">設定視窗</a></li>
+<li><a href="#keys">快捷鍵</a></li>
+<li><a href="#faq">常見問題</a></li>
+<li><a href="#files">檔案位置與解除安裝</a></li>
+</ol></nav>
+
+<h2 id="install">1. 安裝</h2>
+<h3>方法 A：安裝程式（推薦）</h3>
+<ol>
+<li>執行 <code>NoMeterWhat-Setup-版本號.exe</code>。</li>
+<li>如果 Windows 跳出「Windows 已保護您的電腦」：點「<strong>其他資訊</strong>」→「<strong>仍要執行</strong>」。這是因為安裝程式沒有付費的數位簽章，不是病毒。</li>
+<li>一路按「Next」。要搭配 Ableton 等 DAW 使用時，請保持勾選「NMW Sender VST3 plugin」。</li>
+<li>完成後從開始功能表或桌面捷徑開啟 NoMeterWhat。</li>
+</ol>
+<h3>方法 B：免安裝版</h3>
+<p>下載 <code>NMWMeter-win64.zip</code>，解壓縮後執行資料夾裡的 <code>NMWMeter.exe</code>（資料夾內的 <code>_internal</code> 要一起保留）。</p>
+<div class="note">系統需求：Windows 10 或 11（64 位元）。</div>
+
+<h2 id="start">2. 快速上手</h2>
+<ol>
+<li>開啟 NoMeterWhat，預設會固定在螢幕最上方，變成一條細長的橫條。</li>
+<li>播放任何聲音（YouTube、Spotify、音樂檔），各模組就會跟著動。</li>
+<li>想換音源：<strong>在橫條上按右鍵 → 設定 → 一般 → 音訊來源</strong>。</li>
+<li>想調整某個模組：把滑鼠移到該模組上，右上角會出現四顆按鈕，按 ⚙。</li>
+</ol>
+
+<h2 id="window">3. 視窗與操作</h2>
+<h3>預設的橫條</h3>
+<p>預設為<strong>固定在螢幕上方</strong>：寬度等於螢幕寬度，永遠在最上層，位置鎖定不能拖動。其他視窗最大化時，頂端會停在它的下面，不會被擋住。</p>
+<h3>滑鼠移到模組上</h3>
+<table>
+<tr><th>按鈕</th><th>功能</th></tr>
+<tr><td>◀ ▶</td><td>把這個模組往左／往右移動</td></tr>
+<tr><td>⧉</td><td>彈出成獨立視窗；再按一次放回橫條</td></tr>
+<tr><td>⚙</td><td>開啟這個模組的設定</td></tr>
+</table>
+<h3>右鍵選單</h3>
+<p>設定、暫停、開始／停止錄音、存最近 10／60 秒、開啟錄音資料夾、橫條與四宮格切換、固定在螢幕上方、視窗置頂、無邊框、重設響度累計、使用說明、結束。</p>
+<h3>三種視窗模式</h3>
+<table>
+<tr><th>模式</th><th>說明</th></tr>
+<tr><td>固定在螢幕上方（預設）</td><td>寬度＝螢幕寬度，置頂、鎖定位置、無邊框，並保留螢幕空間。高度可在「設定 → 一般」調整。</td></tr>
+<tr><td>一般視窗</td><td>取消「固定在螢幕上方」。可自由拖動、縮放。</td></tr>
+<tr><td>置頂 / 無邊框</td><td>取消固定後，可再單獨勾選：「視窗置頂並鎖定位置」、「無邊框」（無邊框時按住拖曳移動，<kbd>F11</kbd> 或 <kbd>Esc</kbd> 切換回來）。</td></tr>
+</table>
+<h3>版面</h3>
+<p>「橫條」把模組從左到右排成一列；「四宮格」把前四個模組排成 2×2。可在「設定 → 一般 → 版面」切換，固定在上方時高度會自動調整。</p>
+
+<h2 id="source">4. 選擇音訊來源</h2>
+<table>
+<tr><th>來源</th><th>說明</th></tr>
+<tr><td>預設輸出裝置</td><td>跟著 Windows 目前的喇叭或耳機，量的是「你聽到的聲音」。換耳機時會自動跟著換。</td></tr>
+<tr><td>各個輸出裝置</td><td>指定某一個播放裝置的聲音（loopback）。</td></tr>
+<tr><td>輸入裝置（輸入）</td><td>麥克風、音訊介面的輸入等。</td></tr>
+<tr><td>DAW 插件</td><td>接收 NMW Sender 插件傳來的聲音，專門給 Ableton 等 DAW 使用。</td></tr>
+</table>
+<div class="note">量到的電平不受 Windows 音量推桿影響。插拔耳機或音訊介面後，到設定按「重新掃描」。</div>
+
+<h2 id="daw">5. 搭配 DAW（Ableton 等）</h2>
+<p>如果 DAW 使用 <strong>ASIO</strong> 驅動，Windows 抓不到它的聲音，需要使用 NMW Sender 插件：</p>
+<ol>
+<li>安裝時勾選 NMW Sender（或自行把 <code>NMWSender.vst3</code> 資料夾放進 <code>C:\Program Files\Common Files\VST3</code>）。</li>
+<li>在 DAW 重新掃描插件。Ableton：Options → Preferences → Plug-ins → 開啟「Use VST3 System Folders」→ Rescan。</li>
+<li>把 <strong>NMW Sender</strong> 拖到 <strong>Master 軌道</strong>，放在效果鏈最後面。</li>
+<li>在 NoMeterWhat 把音訊來源選為「DAW 插件」。</li>
+<li>播放。插件視窗顯示 <code>Sending to NMW</code> 就是正在傳送。</li>
+</ol>
+<ul>
+<li>插件不改變聲音、不增加延遲。</li>
+<li>同時只有一個插件會傳送，其他顯示 Standby。</li>
+<li>Master 軌道的音量推桿在效果鏈之後，所以量到的是推桿之前的電平。</li>
+</ul>
+
+<h2 id="modules">6. 各模組說明</h2>
+<p>每個模組的選項都在「⚙」或「設定」對應的分頁裡。</p>
+
+<h3>頻譜圖（Spectrogram）</h3>
+<p>把頻譜隨時間畫成彩色圖，越亮代表那個頻率越大聲。橫向時：時間往左流、低頻在下；直向時：時間往下流、低頻在左。</p>
+<p>選項：方向、聲道、FFT 大小、捲動速度、動態範圍、傾斜補償、頻率解析度。</p>
+
+<h3>頻譜（Spectrum）</h3>
+<p>各頻率有多大聲，橫軸是頻率（20 Hz～20 kHz，對數刻度），縱軸是 dB。</p>
+<ul>
+<li>聲道：L / R 分開、合併、Mid / Side、只看 L、只看 R。</li>
+<li>傾斜補償：預設 0（真實電平）。3 或 4.5 dB/oct 會讓高頻看起來更平均，但畫面上的 dB 數值就不是真實電平。</li>
+<li><strong>最響頻率</strong>：虛線與文字顯示目前最大聲的頻率與音名（例如 <code>440 Hz A4</code>）。</li>
+<li><strong>峰值保持線</strong>：淡色線保留短暫的最高值。</li>
+<li><strong>目標曲線</strong>：把一首參考曲目拖進視窗（或到設定選擇檔案），頻譜上會疊上紅色虛線，代表那首歌的平均頻率分佈，方便比對自己的混音。</li>
+</ul>
+
+<h3>波形（Waveform）</h3>
+<p>聲音大小隨時間的變化。可選「依頻段上色」（低頻偏紅橘、中頻偏黃、高頻偏亮）、依音量上色或單色；縱軸可選 dB 或線性；可選合併，或 L 在上、R 在下。</p>
+
+<h3>示波器（Oscilloscope）</h3>
+<p>放大看波形的形狀。模式：<strong>觸發</strong>（穩定波形）、<strong>音高同步</strong>（並顯示偵測到的音高與音名）、自由。可調時間範圍與增益。</p>
+
+<h3>立體聲（Stereometer）</h3>
+<p>三個部分：</p>
+<ul>
+<li><strong>向量示波器</strong>：看左右聲道的關係。Scaled 以 dB 刻度顯示，小聲也看得到；Linear 是線性的 Mid/Side；Lissajous 是 L-R 斜線。單聲道訊號在 Scaled / Linear 是一條垂直線。</li>
+<li><strong>左右平衡條</strong>：圓點偏哪邊，代表那邊比較大聲。游標停上去會顯示「左／右 幾 dB」。</li>
+<li><strong>立體寬度條</strong>：色塊分成四段——單聲道、正常立體聲、很寬、相位問題（紅色）。游標停上去有白話說明。位置進到紅色代表左右接近反相，轉成單聲道時聲音可能變小甚至消失。</li>
+</ul>
+
+<h3>VU 表（VU Meter）</h3>
+<p>傳統指針式 VU，動態符合標準（約 300 ms）。<strong>0 VU</strong> 對應的電平可選 −18 / −20 / −14 / −12 dBFS（預設 −18）。可顯示 L / R 兩支或合併一支。</p>
+
+<h2 id="loudness">7. 響度怎麼看</h2>
+<p>響度（Loudness）模組的每一格：</p>
+<table>
+<tr><th>格子</th><th>意思</th></tr>
+<tr><td>M</td><td>Momentary，最近 0.4 秒的響度（LUFS）</td></tr>
+<tr><td>S</td><td>Short-term，最近 3 秒的響度（LUFS）</td></tr>
+<tr><td>I</td><td>Integrated，從開始（或重設）到現在的整體響度（LUFS）。串流平台通常以這個為準。</td></tr>
+<tr><td>LRA</td><td>響度範圍，數字越大代表動態起伏越大（LU）</td></tr>
+<tr><td>PK</td><td>取樣點峰值（dBFS），超過 0 會變紅，代表削波</td></tr>
+<tr><td>TP</td><td>True Peak（dBTP），以 4 倍過取樣估計取樣點之間的真實峰值，超過 0 會變紅</td></tr>
+<tr><td>RMS</td><td>平均能量（dBFS）</td></tr>
+</table>
+<ul>
+<li>格子底部的細條是電平；M / S / I 的細條上，藍色短線是<strong>目標響度</strong>，可在選項設定（−14 串流、−16、−23 廣播、或不顯示）。</li>
+<li><strong>重設</strong>：點 PK 或 TP 的格子只重設峰值；點其他格子（或連點兩下）重設全部累計，包含 I 和 LRA。</li>
+<li>「PK / TP 保持時間」可改為 3 秒或 10 秒自動放開，預設永久保持到手動重設。</li>
+<li>沒有聲音時顯示 <code>--</code> 或 <code>-∞</code>，這是正常的。</li>
+</ul>
+
+<h2 id="record">8. 錄音與剪輯</h2>
+<p>程式會隨時保留最近 60 秒的聲音（約佔 23 MB 記憶體）。</p>
+<table>
+<tr><th>動作</th><th>方式</th></tr>
+<tr><td>存最近 10 秒</td><td><kbd>1</kbd>，或右鍵選單</td></tr>
+<tr><td>存最近 60 秒</td><td><kbd>2</kbd>，或右鍵選單</td></tr>
+<tr><td>開始／停止錄音</td><td><kbd>R</kbd>，或右鍵選單。錄音中左上角會有紅點與計時。</td></tr>
+</table>
+<ul>
+<li>檔案存成 <strong>32-bit float WAV</strong>，電平原封不動，超過 0 dBFS 的部分也會保留，可直接拖進 DAW。</li>
+<li>預設資料夾：<code>文件\NMWMeter Recordings</code>（會自動建立），可在「設定 → 錄音」更換或開啟。</li>
+<li>檔名格式：<code>NMW_日期_時間_last10s.wav</code>、<code>NMW_日期_時間_rec.wav</code>。同名不會覆蓋。</li>
+<li>暫停畫面時仍會繼續收音，錄音不會中斷。</li>
+</ul>
+
+<h2 id="settings">9. 設定視窗</h2>
+<table>
+<tr><th>分頁</th><th>內容</th></tr>
+<tr><td>一般</td><td>音訊來源與重新掃描、版面、固定在螢幕上方與高度、視窗置頂、無邊框、更新率（預設 30 fps，越低越省電）</td></tr>
+<tr><td>模組</td><td>勾選要顯示的模組、調整順序</td></tr>
+<tr><td>配色</td><td>三組預設配色（Inferno、Ice、Mono），或自訂 6 個顏色（由低到高）</td></tr>
+<tr><td>目標曲線</td><td>選擇參考曲目（WAV / MP3 / FLAC 等）、清除、開關</td></tr>
+<tr><td>錄音</td><td>存檔資料夾、開啟資料夾、錄音按鈕</td></tr>
+<tr><td>各模組</td><td>每個模組自己的選項</td></tr>
+</table>
+<p>所有設定都會自動記住，下次開啟還在。</p>
+
+<h2 id="keys">10. 快捷鍵</h2>
+<table>
+<tr><th>按鍵</th><th>功能</th></tr>
+<tr><td><kbd>空白鍵</kbd></td><td>暫停／繼續畫面（錄音不中斷）</td></tr>
+<tr><td><kbd>R</kbd></td><td>開始／停止錄音</td></tr>
+<tr><td><kbd>1</kbd></td><td>存最近 10 秒</td></tr>
+<tr><td><kbd>2</kbd></td><td>存最近 60 秒</td></tr>
+<tr><td><kbd>F11</kbd></td><td>無邊框開關（固定在上方時無效）</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>離開無邊框</td></tr>
+</table>
+<p>快捷鍵需要先點一下視窗，讓它取得焦點。</p>
+
+<h2 id="faq">11. 常見問題</h2>
+<h3>畫面沒有動</h3>
+<ul>
+<li>確認有在播放聲音，並且音訊來源選對了（預設輸出裝置要是你正在用的喇叭／耳機）。</li>
+<li>DAW 使用 ASIO 時，要用 NMW Sender 插件，並選「DAW 插件」。</li>
+<li>視窗下方的文字會提示問題，例如「等待 DAW 插件」、「找不到音源」。</li>
+</ul>
+<h3>讀數和我預期的差很多</h3>
+<ul>
+<li>頻譜的「傾斜補償」不是 0 的話，dB 數值不是真實電平，請改回 0。</li>
+<li>響度（LUFS）和峰值（dBFS）是不同單位，數字本來就不一樣。</li>
+<li>Windows 的音量推桿不影響讀數；DAW 內部的音量、Master 推桿會影響（插件在推桿前）。</li>
+</ul>
+<h3>找不到 NMW Sender 插件</h3>
+<ul>
+<li>確認 <code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code> 資料夾存在（整個資料夾，不是只有裡面的檔案）。</li>
+<li>Ableton：Preferences → Plug-ins → 開啟「Use VST3 System Folders」→ Rescan，並在瀏覽器搜尋 <code>NMW</code>。</li>
+</ul>
+<h3>視窗擋住了我的其他視窗 / 我想移動它</h3>
+<p>固定模式下它會保留螢幕上方的空間。想自由移動，請到設定取消「固定在螢幕上方」。</p>
+<h3>Windows 跳出「已保護您的電腦」</h3>
+<p>安裝程式與 exe 沒有付費的數位簽章，Windows 與部分防毒軟體會警告。點「其他資訊」→「仍要執行」。</p>
+<h3>程式出錯或閃退</h3>
+<p>把 <code>%APPDATA%\NMWMeter\nmwmeter.log</code> 的內容提供給開發者。</p>
+
+<h2 id="files">12. 檔案位置與解除安裝</h2>
+<table>
+<tr><th>項目</th><th>位置</th></tr>
+<tr><td>設定檔</td><td><code>%APPDATA%\NMWMeter\settings.json</code>（出問題時刪掉它即可恢復預設）</td></tr>
+<tr><td>錯誤紀錄</td><td><code>%APPDATA%\NMWMeter\nmwmeter.log</code></td></tr>
+<tr><td>錄音</td><td><code>文件\NMWMeter Recordings</code>（可更換）</td></tr>
+<tr><td>插件</td><td><code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code></td></tr>
+</table>
+<p><strong>解除安裝：</strong>用安裝程式安裝的，到「設定 → 應用程式」解除安裝 NoMeterWhat（插件會一併移除）。免安裝版直接刪除資料夾即可；設定檔可再自行刪除 <code>%APPDATA%\NMWMeter</code>。</p>
+
+<hr>
+<p class="tag">NoMeterWhat © 2026 Prbl Studio。主程式採 MIT 授權；NMW Sender 插件採 AGPL-3.0-only。VST 是 Steinberg Media Technologies GmbH 的註冊商標。</p>
+</div></body></html>

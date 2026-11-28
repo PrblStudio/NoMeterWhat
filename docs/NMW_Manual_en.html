@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoMeterWhat User Manual</title>
+<style>
+:root{--bg:#fbf9fd;--fg:#231a30;--sub:#6b5f7d;--card:#fff;--line:#e4dcee;--acc:#8a2f7a;--warn:#c0392b;--code:#f2ecf8}
+@media (prefers-color-scheme:dark){:root{--bg:#120a1c;--fg:#ece6f4;--sub:#a99bbd;--card:#1b1128;--line:#2e2040;--acc:#ff9f43;--warn:#ff6b6b;--code:#241636}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+header{padding:28px 0 8px}
+h1{font-size:30px;margin:0 0 4px}
+.tag{color:var(--sub);margin:0}
+h2{font-size:22px;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px;color:var(--acc)}
+p,li{margin:6px 0}
+nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:18px 0}
+nav ol{margin:6px 0;padding-left:22px;columns:2}
+a{color:var(--acc)}
+kbd{background:var(--code);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:13px Consolas,monospace}
+code{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card);border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+th{background:var(--code)}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:8px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{border-left-color:var(--warn)}
+@media (max-width:640px){nav ol{columns:1}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<h1>NoMeterWhat User Manual</h1>
+<p class="tag">Meters, no matter what. · by Prbl Studio · v1.0.0 · <a href="NMW_Manual_zh.html">繁體中文</a></p>
+</header>
+
+<nav><strong>Contents</strong>
+<ol>
+<li><a href="#install">Install</a></li>
+<li><a href="#start">Quick start</a></li>
+<li><a href="#window">Window and controls</a></li>
+<li><a href="#source">Choosing an audio source</a></li>
+<li><a href="#daw">Using it with a DAW</a></li>
+<li><a href="#modules">The modules</a></li>
+<li><a href="#loudness">Reading loudness</a></li>
+<li><a href="#record">Recording and clips</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#keys">Keyboard shortcuts</a></li>
+<li><a href="#faq">Troubleshooting</a></li>
+<li><a href="#files">File locations and uninstall</a></li>
+</ol></nav>
+
+<h2 id="install">1. Install</h2>
+<h3>Option A: installer (recommended)</h3>
+<ol>
+<li>Run <code>NoMeterWhat-Setup-x.y.z.exe</code>.</li>
+<li>If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer is not code-signed (a paid certificate); it is not a virus.</li>
+<li>Click Next all the way. To use it with Ableton or another DAW, keep "NMW Sender VST3 plugin" ticked.</li>
+<li>Start NoMeterWhat from the Start menu or the desktop shortcut.</li>
+</ol>
+<h3>Option B: portable</h3>
+<p>Download <code>NMWMeter-win64.zip</code>, unzip it and run <code>NMWMeter.exe</code>. Keep the whole folder together, including <code>_internal</code>.</p>
+<div class="note">Requires Windows 10 or 11 (64-bit).</div>
+
+<h2 id="start">2. Quick start</h2>
+<ol>
+<li>Start NoMeterWhat. By default it docks to the top of the screen as a thin bar.</li>
+<li>Play any sound (YouTube, Spotify, a music file) and the modules start moving.</li>
+<li>To change the source: <strong>right-click the bar, then Settings, General, Audio source</strong>.</li>
+<li>To adjust one module: hover over it and click the ⚙ button at its top right.</li>
+</ol>
+
+<h2 id="window">3. Window and controls</h2>
+<h3>The default bar</h3>
+<p>By default the window is <strong>docked to the top of the screen</strong>: full screen width, always on top, position locked. Maximized windows stop below it instead of going under it.</p>
+<h3>Hover buttons on a module</h3>
+<table>
+<tr><th>Button</th><th>Action</th></tr>
+<tr><td>◀ ▶</td><td>Move this module left or right</td></tr>
+<tr><td>⧉</td><td>Pop it out into its own window; click again to put it back</td></tr>
+<tr><td>⚙</td><td>Open this module's settings</td></tr>
+</table>
+<h3>Right-click menu</h3>
+<p>Settings, pause, start/stop recording, save last 10 / 60 s, open recording folder, bar / 2×2 layout, dock to top, always on top, frameless, reset loudness, user manual, quit.</p>
+<h3>Window modes</h3>
+<table>
+<tr><th>Mode</th><th>Description</th></tr>
+<tr><td>Docked to top (default)</td><td>Full screen width, always on top, locked, frameless, and it reserves screen space. Height is set in Settings, General.</td></tr>
+<tr><td>Normal window</td><td>Turn off "Dock to top". Drag and resize freely.</td></tr>
+<tr><td>Always on top / frameless</td><td>When not docked you can tick "Always on top and lock position" and "Frameless" separately. With frameless, drag to move; <kbd>F11</kbd> or <kbd>Esc</kbd> switches back.</td></tr>
+</table>
+<h3>Layout</h3>
+<p>"Bar" puts the modules in one row. "Quad" puts the first four in a 2×2 grid. Change it in Settings, General, Layout; the docked height adjusts automatically.</p>
+
+<h2 id="source">4. Choosing an audio source</h2>
+<table>
+<tr><th>Source</th><th>Description</th></tr>
+<tr><td>Default output device</td><td>Follows Windows' current speakers or headphones and measures what you hear. It follows you when you switch devices.</td></tr>
+<tr><td>A specific output device</td><td>The sound going to that playback device (loopback).</td></tr>
+<tr><td>Input device</td><td>A microphone, an audio interface input, etc.</td></tr>
+<tr><td>DAW plugin</td><td>Receives audio from the NMW Sender plugin. Made for Ableton and other DAWs.</td></tr>
+</table>
+<div class="note">Readings are not affected by the Windows volume slider. After plugging in or unplugging a device, click "Rescan" in Settings.</div>
+
+<h2 id="daw">5. Using it with a DAW</h2>
+<p>If your DAW uses an <strong>ASIO</strong> driver, Windows cannot capture its sound, so use the NMW Sender plugin:</p>
+<ol>
+<li>Tick NMW Sender during setup (or copy the <code>NMWSender.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code> yourself).</li>
+<li>Rescan plugins in your DAW. In Ableton: Options, Preferences, Plug-ins, turn on "Use VST3 System Folders", then Rescan.</li>
+<li>Put <strong>NMW Sender</strong> on the <strong>Master track</strong>, last in the effect chain.</li>
+<li>In NoMeterWhat, set the audio source to "DAW plugin".</li>
+<li>Press play. The plugin window shows <code>Sending to NMW</code> while it is sending.</li>
+</ol>
+<ul>
+<li>The plugin does not change the sound and adds no latency.</li>
+<li>Only one plugin instance sends at a time; the others show Standby.</li>
+<li>The Master fader comes after the effect chain, so you see the level before the fader.</li>
+</ul>
+
+<h2 id="modules">6. The modules</h2>
+<p>Each module's options are under its ⚙ button or on its tab in Settings.</p>
+
+<h3>Spectrogram</h3>
+<p>Draws the spectrum over time as a colored image; brighter means louder at that frequency. Horizontal: time flows left, low frequencies at the bottom. Vertical: time flows down, low frequencies on the left.</p>
+<p>Options: orientation, channel, FFT size, scroll speed, dynamic range, slope compensation, frequency resolution.</p>
+
+<h3>Spectrum</h3>
+<p>How loud each frequency is. The x axis is frequency (20 Hz to 20 kHz, logarithmic); the y axis is dB.</p>
+<ul>
+<li>Channel: L / R separate, combined, Mid / Side, L only, R only.</li>
+<li>Slope compensation: default 0 (true levels). 3 or 4.5 dB/oct makes highs look flatter, but the dB values on screen are then no longer true levels.</li>
+<li><strong>Loudest frequency</strong>: a dashed line and label show the current loudest frequency and note name (for example <code>440 Hz A4</code>).</li>
+<li><strong>Peak hold line</strong>: a faint line keeps the recent highest values.</li>
+<li><strong>Target curve</strong>: drop a reference track onto the window (or choose one in Settings) and a red dashed line shows that track's average spectrum, to compare with your mix.</li>
+</ul>
+
+<h3>Waveform</h3>
+<p>Level over time. Color by frequency band (lows reddish-orange, mids yellow, highs bright), by level, or a single color. The vertical axis can be dB or linear; show combined, or L on top and R below.</p>
+
+<h3>Oscilloscope</h3>
+<p>A close-up of the wave shape. Modes: <strong>Trigger</strong> (stable picture), <strong>Pitch sync</strong> (also shows the detected pitch and note), and Free. Adjustable time range and gain.</p>
+
+<h3>Stereometer</h3>
+<p>Three parts:</p>
+<ul>
+<li><strong>Vectorscope</strong>: the relationship between left and right. Scaled uses a dB scale so quiet signals are visible; Linear is a linear Mid/Side plot; Lissajous is the classic L-R diagonal. A mono signal is a vertical line in Scaled and Linear.</li>
+<li><strong>Balance bar</strong>: the dot moves toward the louder side. Hover to read "left / right x dB".</li>
+<li><strong>Width bar</strong>: four zones: mono, normal stereo, very wide, and phase problem (red). Hover for a plain-language explanation. In the red zone left and right are nearly out of phase, so the sound may get quieter or vanish when summed to mono.</li>
+</ul>
+
+<h3>VU meter</h3>
+<p>A classic needle VU with standard ballistics (about 300 ms). The level that reads <strong>0 VU</strong> can be −18 / −20 / −14 / −12 dBFS (default −18). Show L and R as two needles or one combined.</p>
+
+<h2 id="loudness">7. Reading loudness</h2>
+<p>Each cell of the Loudness module:</p>
+<table>
+<tr><th>Cell</th><th>Meaning</th></tr>
+<tr><td>M</td><td>Momentary: loudness over the last 0.4 s (LUFS)</td></tr>
+<tr><td>S</td><td>Short-term: loudness over the last 3 s (LUFS)</td></tr>
+<tr><td>I</td><td>Integrated: overall loudness since start or reset (LUFS). Streaming services mostly go by this.</td></tr>
+<tr><td>LRA</td><td>Loudness range; larger means more dynamics (LU)</td></tr>
+<tr><td>PK</td><td>Sample peak (dBFS); turns red above 0, meaning clipping</td></tr>
+<tr><td>TP</td><td>True Peak (dBTP): the real peak between samples, estimated with 4× oversampling; red above 0</td></tr>
+<tr><td>RMS</td><td>Average energy (dBFS)</td></tr>
+</table>
+<ul>
+<li>The thin bar at the bottom of a cell is the level. On the M / S / I bars, the short blue line is the <strong>target loudness</strong>, set in the options (−14 streaming, −16, −23 broadcast, or none).</li>
+<li><strong>Reset</strong>: click the PK or TP cell to reset only the peaks; click any other cell (or double-click) to reset everything, including I and LRA.</li>
+<li>"PK / TP hold time" can be changed to release after 3 or 10 s. The default is to hold until you reset.</li>
+<li>With no sound it shows <code>--</code> or <code>-∞</code>. That is normal.</li>
+</ul>
+
+<h2 id="record">8. Recording and clips</h2>
+<p>The app always keeps the last 60 seconds of audio (about 23 MB of memory).</p>
+<table>
+<tr><th>Action</th><th>How</th></tr>
+<tr><td>Save last 10 s</td><td><kbd>1</kbd>, or the right-click menu</td></tr>
+<tr><td>Save last 60 s</td><td><kbd>2</kbd>, or the right-click menu</td></tr>
+<tr><td>Start / stop recording</td><td><kbd>R</kbd>, or the right-click menu. While recording, a red dot and timer appear at the top left.</td></tr>
+</table>
+<ul>
+<li>Files are <strong>32-bit float WAV</strong>: levels are untouched and anything above 0 dBFS is kept, so you can drag them straight into a DAW.</li>
+<li>Default folder: <code>Documents\NMWMeter Recordings</code> (created automatically). Change or open it in Settings, Recording.</li>
+<li>File names look like <code>NMW_date_time_last10s.wav</code> and <code>NMW_date_time_rec.wav</code>. Existing files are never overwritten.</li>
+<li>Recording continues while the display is paused.</li>
+</ul>
+
+<h2 id="settings">9. Settings</h2>
+<table>
+<tr><th>Tab</th><th>Contents</th></tr>
+<tr><td>General</td><td>Audio source and rescan, layout, dock to top and height, always on top, frameless, update rate (default 30 fps; lower uses less power)</td></tr>
+<tr><td>Modules</td><td>Choose which modules to show and their order</td></tr>
+<tr><td>Colors</td><td>Three presets (Inferno, Ice, Mono) or a custom 6-color scale (low to high)</td></tr>
+<tr><td>Target curve</td><td>Choose a reference track (WAV / MP3 / FLAC etc.), clear it, switch it on or off</td></tr>
+<tr><td>Recording</td><td>Save folder, open the folder, record buttons</td></tr>
+<tr><td>Per module</td><td>Each module's own options</td></tr>
+</table>
+<p>All settings are remembered for next time.</p>
+
+<h2 id="keys">10. Keyboard shortcuts</h2>
+<table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Pause / resume the display (recording continues)</td></tr>
+<tr><td><kbd>R</kbd></td><td>Start / stop recording</td></tr>
+<tr><td><kbd>1</kbd></td><td>Save last 10 s</td></tr>
+<tr><td><kbd>2</kbd></td><td>Save last 60 s</td></tr>
+<tr><td><kbd>F11</kbd></td><td>Toggle frameless (no effect while docked)</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Leave frameless</td></tr>
+</table>
+<p>Click the window once first so it has keyboard focus.</p>
+
+<h2 id="faq">11. Troubleshooting</h2>
+<h3>Nothing is moving</h3>
+<ul>
+<li>Check that sound is playing and the source is right (the default output device must be the speakers or headphones you are using).</li>
+<li>If your DAW uses ASIO, use the NMW Sender plugin and choose "DAW plugin".</li>
+<li>The text at the bottom of the window hints at the problem, for example "Waiting for DAW plugin" or "No audio source found".</li>
+</ul>
+<h3>Readings differ from what I expected</h3>
+<ul>
+<li>If spectrum slope compensation is not 0, the dB values are not true levels. Set it back to 0.</li>
+<li>Loudness (LUFS) and peak (dBFS) are different units, so the numbers naturally differ.</li>
+<li>The Windows volume slider does not affect readings; DAW volume and the Master fader do (the plugin sits before the fader).</li>
+</ul>
+<h3>I cannot find the NMW Sender plugin</h3>
+<ul>
+<li>Check that the folder <code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code> exists (the whole folder, not just files inside).</li>
+<li>Ableton: Preferences, Plug-ins, turn on "Use VST3 System Folders", Rescan, then search the browser for <code>NMW</code>.</li>
+</ul>
+<h3>The window is in my way / I want to move it</h3>
+<p>Docked mode reserves space at the top of the screen. To move it freely, turn off "Dock to top" in Settings.</p>
+<h3>Windows says it protected my PC</h3>
+<p>The installer and exe are not code-signed, so Windows and some antivirus programs warn. Click "More info", then "Run anyway".</p>
+<h3>The app crashes or misbehaves</h3>
+<p>Send the contents of <code>%APPDATA%\NMWMeter\nmwmeter.log</code> to the developer.</p>
+
+<h2 id="files">12. File locations and uninstall</h2>
+<table>
+<tr><th>Item</th><th>Location</th></tr>
+<tr><td>Settings</td><td><code>%APPDATA%\NMWMeter\settings.json</code> (delete it to restore defaults)</td></tr>
+<tr><td>Error log</td><td><code>%APPDATA%\NMWMeter\nmwmeter.log</code></td></tr>
+<tr><td>Recordings</td><td><code>Documents\NMWMeter Recordings</code> (changeable)</td></tr>
+<tr><td>Plugin</td><td><code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code></td></tr>
+</table>
+<p><strong>Uninstall:</strong> if you used the installer, go to Settings, Apps and uninstall NoMeterWhat (the plugin is removed too). For the portable version, just delete the folder; you can also delete <code>%APPDATA%\NMWMeter</code>.</p>
+
+<hr>
+<p class="tag">NoMeterWhat © 2026 Prbl Studio. The app is MIT licensed; the NMW Sender plugin is AGPL-3.0-only. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+</div></body></html>
