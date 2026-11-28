@@ -1,0 +1,77 @@
+name: Build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python packages
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build app (exe)
+        run: python -m PyInstaller --noconfirm --clean --windowed --name NMWMeter --icon assets/nmw.ico --add-data "assets;assets" --add-data "docs;docs" --collect-all pyaudiowpatch --collect-all soundfile --exclude-module tkinter --exclude-module matplotlib --exclude-module pandas --exclude-module IPython --exclude-module pytest main.py
+
+      - name: Build plugin (VST3)
+        run: |
+          cmake -S plugin -B build -A x64
+          cmake --build build --config Release
+
+      - name: Collect plugin
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force plugin_out | Out-Null
+          Copy-Item -Recurse "build/NMWSender_artefacts/Release/VST3/NMWSender.vst3" plugin_out/
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0-dev' }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\NoMeterWhat.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Make zips
+        shell: pwsh
+        run: |
+          Copy-Item README.txt dist/NMWMeter/README.txt
+          Copy-Item docs/NMW_Manual_*.html dist/NMWMeter/
+          Compress-Archive -Path dist/NMWMeter -DestinationPath NMWMeter-win64.zip
+          Compress-Archive -Path plugin_out/NMWSender.vst3 -DestinationPath NMWSender-vst3-win64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NoMeterWhat-win64
+          path: |
+            installer_out/*.exe
+            NMWMeter-win64.zip
+            NMWSender-vst3-win64.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/**/*.exe
+            out/*.zip
