@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+NMW_VST3/
+plugin/build_log.txt
+*.log
+*.wav
+.vscode/
+.idea/
