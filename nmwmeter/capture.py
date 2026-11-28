@@ -22,6 +22,16 @@ try:
 except Exception:                      # 沒裝或不是 Windows 時，其他功能仍可使用
     pyaudio = None
 
+try:
+    import sounddevice as sd           # macOS / Linux 的音訊輸入（PortAudio）
+except Exception:
+    sd = None
+
+from .platform_util import IS_WIN, shm_path
+
+# 常見的虛擬音訊裝置（macOS 沒有內建的系統聲音擷取，要靠它們）
+_VIRTUAL_HINTS = ("blackhole", "loopback", "soundflower", "vb-cable", "multi-output", "ishowu")
+
 RING = 262144                          # 暫存區大小（取樣點），48 kHz 約 5.4 秒
 
 # ---- DAW 插件的共享記憶體協定（詳見 docs/plugin_protocol.md）----
@@ -59,9 +69,22 @@ class DeviceNotFound(RuntimeError):
 
 
 def _default_plugin_opener(name: str, size: int):
-    if sys.platform != "win32":
-        raise RuntimeError("DAW 插件只支援 Windows")
-    return mmap.mmap(-1, size, tagname=name)
+    if IS_WIN:
+        return mmap.mmap(-1, size, tagname=name)
+    # macOS / Linux: a shared file that both the plugin and this app map
+    import os
+    path = shm_path()
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+    try:
+        try:
+            os.fchmod(fd, 0o666)
+        except OSError:
+            pass
+        if os.fstat(fd).st_size < size:
+            os.ftruncate(fd, size)
+        return mmap.mmap(fd, size)
+    finally:
+        os.close(fd)
 
 
 class AudioEngine:
@@ -88,6 +111,7 @@ class AudioEngine:
         self._plugin_thread = None
         self._plugin_stop = threading.Event()
         self._plugin_opener = plugin_opener or _default_plugin_opener
+        self._sd_stream = None
 
     # ============================================================
     # 音源清單
@@ -100,6 +124,8 @@ class AudioEngine:
         return self._pa
 
     def list_sources(self):
+        if not IS_WIN:
+            return self._list_sources_sd()
         sources = [Source("default", "預設輸出裝置（跟著 Windows）", "default")]
         try:
             pa = self._ensure_pa()
@@ -112,6 +138,18 @@ class AudioEngine:
                         and int(info.get("maxInputChannels", 0)) > 0
                         and not info.get("isLoopbackDevice", False)):
                     sources.append(Source("in:" + info["name"], info["name"] + "（輸入）", "input"))
+        except Exception:
+            pass
+        sources.append(Source("plugin", "DAW 插件（Ableton 等）", "plugin"))
+        return sources
+
+    def _list_sources_sd(self):
+        """macOS / Linux: every input device. Virtual devices (BlackHole etc.) carry system audio."""
+        sources = [Source("default", "自動選擇（優先使用 BlackHole 等虛擬裝置）", "default")]
+        try:
+            for d in sd.query_devices():
+                if int(d.get("max_input_channels", 0)) > 0:
+                    sources.append(Source("in:" + d["name"], d["name"] + "（輸入）", "input"))
         except Exception:
             pass
         sources.append(Source("plugin", "DAW 插件（Ableton 等）", "plugin"))
@@ -165,6 +203,13 @@ class AudioEngine:
             except Exception:
                 pass
             self._stream = None
+        if self._sd_stream is not None:
+            try:
+                self._sd_stream.stop()
+                self._sd_stream.close()
+            except Exception:
+                pass
+            self._sd_stream = None
         if self._plugin_thread is not None:
             self._plugin_stop.set()
             self._plugin_thread.join(timeout=1.0)
@@ -218,7 +263,60 @@ class AudioEngine:
                     return info
         raise DeviceNotFound(name)
 
+    def _open_device_sd(self, source_id: str):
+        if sd is None:
+            raise RuntimeError("找不到 sounddevice，請確認已安裝。")
+        devs = [(i, d) for i, d in enumerate(sd.query_devices()) if int(d.get("max_input_channels", 0)) > 0]
+        pick = None
+        if source_id == "default" or ":" not in source_id:
+            for i, d in devs:
+                if any(h in d["name"].lower() for h in _VIRTUAL_HINTS):
+                    pick = (i, d)
+                    break
+            if pick is None:
+                try:
+                    di = sd.default.device[0]
+                    pick = next(((i, d) for i, d in devs if i == di), None)
+                except Exception:
+                    pick = None
+                if pick is None and devs:
+                    pick = devs[0]
+                if pick is None:
+                    raise RuntimeError("找不到任何輸入裝置。")
+                self.message = ("沒有偵測到 BlackHole 等虛擬音訊裝置，目前使用：" + pick[1]["name"]
+                                + "。要量系統聲音請先安裝 BlackHole（見使用說明）。")
+        else:
+            name = source_id.partition(":")[2]
+            pick = next(((i, d) for i, d in devs if d["name"] == name), None)
+            if pick is None:
+                raise DeviceNotFound(name)
+        idx, info = pick
+        self.device_name = info["name"]
+        channels = max(1, min(2, int(info["max_input_channels"])))
+        rate = int(info["default_samplerate"])
+        self._set_rate(rate)
+        self._stream_ch = channels
+
+        def cb(indata, frames, t, status):
+            try:
+                if channels >= 2:
+                    self._write(indata[:, 0].copy(), indata[:, 1].copy())
+                else:
+                    c = indata[:, 0].copy()
+                    self._write(c, c)
+                if status:
+                    self.overruns += 1
+            except Exception:
+                pass
+
+        self._sd_stream = sd.InputStream(device=idx, channels=channels, samplerate=rate,
+                                         dtype="float32", blocksize=1024, callback=cb)
+        self._sd_stream.start()
+        self.state = "ok"
+
     def _open_device(self, source_id: str):
+        if not IS_WIN:
+            return self._open_device_sd(source_id)
         pa = self._ensure_pa()
         info = self._resolve_device(pa, source_id)
         self.device_name = info["name"]

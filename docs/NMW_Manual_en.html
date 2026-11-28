@@ -49,6 +49,7 @@ th{background:var(--code)}
 <li><a href="#keys">Keyboard shortcuts</a></li>
 <li><a href="#faq">Troubleshooting</a></li>
 <li><a href="#files">File locations and uninstall</a></li>
+<li><a href="#mac">Mac users</a></li>
 </ol></nav>
 
 <h2 id="install">1. Install</h2>
@@ -244,6 +245,32 @@ th{background:var(--code)}
 <tr><td>Plugin</td><td><code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code></td></tr>
 </table>
 <p><strong>Uninstall:</strong> if you used the installer, go to Settings, Apps and uninstall NoMeterWhat (the plugin is removed too). For the portable version, just delete the folder; you can also delete <code>%APPDATA%\NMWMeter</code>.</p>
+
+<h2 id="mac">13. Mac users</h2>
+<p>The Mac version has the same features as Windows, with the differences below. Full steps are also in <code>README_Mac.txt</code> inside the dmg.</p>
+<h3>Install</h3>
+<ol>
+<li>Open <code>NoMeterWhat-mac-….dmg</code> and drag NoMeterWhat into Applications. Use the <code>arm64</code> build on Apple Silicon (M1 and later) and the <code>x86_64</code> build on Intel Macs.</li>
+<li>First launch: right-click the app, then Open, then Open again. (The app is not signed with a paid Apple certificate.) If it is blocked, go to System Settings, Privacy &amp; Security, and click "Open Anyway".</li>
+<li>Allow the Microphone permission when asked (macOS treats every audio input as a microphone; the app does not record your voice).</li>
+</ol>
+<h3>Measuring system audio</h3>
+<p>macOS has no built-in system-audio capture, so you need the free <strong>BlackHole 2ch</strong> (existential.audio/blackhole):</p>
+<ol>
+<li>Install BlackHole 2ch.</li>
+<li>Open Audio MIDI Setup, click + at the bottom left, Create Multi-Output Device, and tick both your speakers/headphones and BlackHole 2ch.</li>
+<li>System Settings, Sound, Output: choose that Multi-Output Device.</li>
+<li>Keep the NoMeterWhat source on "Auto"; it picks BlackHole automatically.</li>
+</ol>
+<div class="note">With a Multi-Output Device the Mac volume keys stop working; use your player's own volume instead.</div>
+<h3>With a DAW</h3>
+<p>No BlackHole needed. Copy <code>NMWSender.vst3</code> from the Plugins folder in the dmg to <code>~/Library/Audio/Plug-Ins/VST3</code> and <code>NMWSender.component</code> (AU, for Logic) to <code>~/Library/Audio/Plug-Ins/Components</code>, rescan in your DAW, then follow section 5. If macOS blocks it, run <code>xattr -dr com.apple.quarantine</code> followed by the plugin path in Terminal.</p>
+<h3>Differences from Windows</h3>
+<ul>
+<li>"Dock to top": full screen width, always on top, position locked, placed below the menu bar. macOS does not let an app push other windows down, so other windows may still cover the area behind it.</li>
+<li>Settings and logs are in <code>~/Library/Application Support/NMWMeter</code>; recordings go to <code>Documents/NMWMeter Recordings</code> by default.</li>
+<li>Shortcuts are the same. The DAW plugin shares audio through <code>/tmp/NMWAudio_v1.shm</code>.</li>
+</ul>
 
 <hr>
 <p class="tag">NoMeterWhat © 2026 Prbl Studio. The app is MIT licensed; the NMW Sender plugin is AGPL-3.0-only. VST is a registered trademark of Steinberg Media Technologies GmbH.</p>

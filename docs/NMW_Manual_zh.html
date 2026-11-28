@@ -49,6 +49,7 @@ th{background:var(--code)}
 <li><a href="#keys">快捷鍵</a></li>
 <li><a href="#faq">常見問題</a></li>
 <li><a href="#files">檔案位置與解除安裝</a></li>
+<li><a href="#mac">Mac 使用者</a></li>
 </ol></nav>
 
 <h2 id="install">1. 安裝</h2>
@@ -244,6 +245,32 @@ th{background:var(--code)}
 <tr><td>插件</td><td><code>C:\Program Files\Common Files\VST3\NMWSender.vst3</code></td></tr>
 </table>
 <p><strong>解除安裝：</strong>用安裝程式安裝的，到「設定 → 應用程式」解除安裝 NoMeterWhat（插件會一併移除）。免安裝版直接刪除資料夾即可；設定檔可再自行刪除 <code>%APPDATA%\NMWMeter</code>。</p>
+
+<h2 id="mac">13. Mac 使用者</h2>
+<p>Mac 版功能與 Windows 版相同，差別如下。完整步驟也寫在 dmg 裡的 <code>README_Mac.txt</code>。</p>
+<h3>安裝</h3>
+<ol>
+<li>開啟 <code>NoMeterWhat-mac-….dmg</code>，把 NoMeterWhat 拖進 Applications。Apple Silicon（M1 以後）用 <code>arm64</code> 版，Intel Mac 用 <code>x86_64</code> 版。</li>
+<li>第一次開啟：對程式按右鍵 → 打開 → 再按「打開」。（程式沒有 Apple 的付費簽章。）被擋的話到「系統設定 → 隱私權與安全性」按「仍要打開」。</li>
+<li>詢問麥克風權限時按允許（Mac 把所有音訊輸入都視為麥克風，程式不會錄你的聲音）。</li>
+</ol>
+<h3>量系統聲音</h3>
+<p>Mac 沒有內建的系統聲音擷取，需要免費的 <strong>BlackHole 2ch</strong>（existential.audio/blackhole）：</p>
+<ol>
+<li>安裝 BlackHole 2ch。</li>
+<li>開「音訊 MIDI 設定」→ 左下角 + → 建立「多重輸出裝置」，同時勾選你的喇叭／耳機和 BlackHole 2ch。</li>
+<li>系統設定 → 聲音 → 輸出，選這個多重輸出裝置。</li>
+<li>NoMeterWhat 的音訊來源保持「自動選擇」，會自動使用 BlackHole。</li>
+</ol>
+<div class="note">使用多重輸出裝置時，Mac 的音量鍵會失效，請改用播放軟體本身的音量。</div>
+<h3>搭配 DAW</h3>
+<p>不需要 BlackHole。把 dmg 裡 Plugins 資料夾的 <code>NMWSender.vst3</code> 複製到 <code>~/Library/Audio/Plug-Ins/VST3</code>，<code>NMWSender.component</code>（AU，給 Logic 用）複製到 <code>~/Library/Audio/Plug-Ins/Components</code>，DAW 重新掃描，其餘步驟與第 5 節相同。若被擋，在終端機執行 <code>xattr -dr com.apple.quarantine</code> 加上插件路徑。</p>
+<h3>和 Windows 版不同的地方</h3>
+<ul>
+<li>「固定在螢幕上方」：寬度等於螢幕、置頂、鎖定位置，並停在選單列下方。但 macOS 不允許把其他視窗往下推，所以其他視窗仍可能蓋在它後面。</li>
+<li>設定檔與紀錄在 <code>~/Library/Application Support/NMWMeter</code>，錄音預設在 <code>文件/NMWMeter Recordings</code>。</li>
+<li>快捷鍵相同；DAW 插件的共享檔案是 <code>/tmp/NMWAudio_v1.shm</code>。</li>
+</ul>
 
 <hr>
 <p class="tag">NoMeterWhat © 2026 Prbl Studio。主程式採 MIT 授權；NMW Sender 插件採 AGPL-3.0-only。VST 是 Steinberg Media Technologies GmbH 的註冊商標。</p>

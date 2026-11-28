@@ -1,7 +1,9 @@
 ==========================================================
- NoMeterWhat v1.0.0  -  Meters, no matter what.
+ NoMeterWhat v1.1.0  -  Meters, no matter what.
  by Prbl Studio
 ==========================================================
+
+(Mac users: see README_Mac.txt in the .dmg / Mac 使用者請看 .dmg 裡的 README_Mac.txt)
 
 [ 繁體中文 ]
 

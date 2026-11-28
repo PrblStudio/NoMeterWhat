@@ -3,6 +3,15 @@ cmake_minimum_required(VERSION 3.22)
 # 把 C++ 執行階段直接包進插件，使用者電腦不用另外安裝 VC++ 可轉散發套件
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+# macOS: universal binary (Apple Silicon + Intel)
+if(APPLE)
+  set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "")
+  set(NMW_FORMATS VST3 AU)
+else()
+  set(NMW_FORMATS VST3)
+endif()
+
 project(NMWSender VERSION 0.1.0)
 
 include(FetchContent)
@@ -15,7 +24,7 @@ juce_add_plugin(NMWSender
     COMPANY_NAME "Prbl Studio"
     PLUGIN_MANUFACTURER_CODE PrbL
     PLUGIN_CODE NmwS
-    FORMATS VST3
+    FORMATS ${NMW_FORMATS}
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE

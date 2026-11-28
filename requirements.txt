@@ -1,5 +1,6 @@
 numpy
 scipy
 PySide6
-PyAudioWPatch
+PyAudioWPatch; sys_platform == "win32"
 soundfile
+sounddevice; sys_platform != "win32"

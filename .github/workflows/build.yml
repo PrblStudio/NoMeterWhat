@@ -61,9 +61,42 @@ jobs:
             NMWMeter-win64.zip
             NMWSender-vst3-win64.zip
 
+  mac:
+    name: mac (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest        # Apple Silicon
+            arch: arm64
+            experimental: false
+          - os: macos-15-intel      # Intel Macs
+            arch: x86_64
+            experimental: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build app, plugin and dmg
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="0.0.0-dev"; fi
+          bash build_mac.sh "$V"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NoMeterWhat-mac-${{ matrix.arch }}
+          path: |
+            dist/*.dmg
+
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: build
+    needs: [build, mac]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -74,4 +107,5 @@ jobs:
         with:
           files: |
             out/**/*.exe
+            out/**/*.dmg
             out/*.zip

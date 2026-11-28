@@ -3,6 +3,7 @@
 import copy
 import json
 import os
+import sys
 import time
 
 MODULE_ORDER = ["spectrogram", "spectrum", "stereometer", "loudness",
@@ -30,8 +31,12 @@ DEFAULTS = {
 
 
 def config_dir() -> str:
-    base = os.environ.get("APPDATA") or os.path.expanduser("~")
-    folder = os.path.join(base, "NMWMeter" if os.environ.get("APPDATA") else ".nmwmeter")
+    if os.environ.get("APPDATA"):
+        folder = os.path.join(os.environ["APPDATA"], "NMWMeter")
+    elif sys.platform == "darwin":
+        folder = os.path.join(os.path.expanduser("~"), "Library", "Application Support", "NMWMeter")
+    else:
+        folder = os.path.join(os.path.expanduser("~"), ".nmwmeter")
     try:
         os.makedirs(folder, exist_ok=True)
     except OSError:

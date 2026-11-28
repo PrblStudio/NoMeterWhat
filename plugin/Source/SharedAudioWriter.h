@@ -23,6 +23,7 @@
 #else
  #include <fcntl.h>
  #include <sys/mman.h>
+ #include <sys/stat.h>
  #include <unistd.h>
 #endif
 
@@ -53,16 +54,34 @@ public:
             handle = nullptr;
             return false;
         }
-#else   // non-Windows: testing only, emulated with a file
+#else   // macOS / Linux: a shared file mapped by both the plugin and the app
         const char* path = getenv ("NMW_SHM");
-        fd = ::open (path != nullptr ? path : "/dev/shm/NMWAudio_v1", O_RDWR | O_CREAT, 0600);
+ #if defined(__APPLE__)
+        const char* defPath = "/tmp/NMWAudio_v1.shm";
+ #else
+        const char* defPath = "/dev/shm/NMWAudio_v1";
+ #endif
+        fd = ::open (path != nullptr ? path : defPath, O_RDWR | O_CREAT, 0666);
         if (fd < 0)
             return false;
-        if (ftruncate (fd, (off_t) kSize) != 0)
-            return false;
+        fchmod (fd, 0666);   // let the app (another process) open it too
+        struct stat st;
+        if (fstat (fd, &st) != 0 || (size_t) st.st_size < kSize)
+        {
+            if (ftruncate (fd, (off_t) kSize) != 0)
+            {
+                ::close (fd);
+                fd = -1;
+                return false;
+            }
+        }
         void* p = mmap (nullptr, kSize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
         if (p == MAP_FAILED)
+        {
+            ::close (fd);
+            fd = -1;
             return false;
+        }
         base = (uint8_t*) p;
 #endif
         return true;

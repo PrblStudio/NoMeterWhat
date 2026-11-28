@@ -19,9 +19,10 @@ by Prbl Studio · v1.0.0
 
 ### Run
 - **Windows installer (recommended):** download `NoMeterWhat-Setup-x.y.z.exe` from Releases and run it. Click Next, then Finish. If SmartScreen warns, choose *More info -> Run anyway* (not code-signed). Keep "NMW Sender" ticked to install the DAW plugin too.
+- **macOS:** download `NoMeterWhat-mac-arm64-x.y.z.dmg` (Apple Silicon) or `…-x86_64-…dmg` (Intel) from Releases. See `README_Mac.txt` (BlackHole is needed to measure system audio).
 - **Portable:** download `NMWMeter-win64.zip`, unzip, run `NMWMeter.exe`.
 - Plain-text instructions: [`README.txt`](README.txt). User manual: right-click the app -> 使用說明, or [`docs/NMW_Manual_zh.html`](docs/NMW_Manual_zh.html) / [`docs/NMW_Manual_en.html`](docs/NMW_Manual_en.html).
-- **From source:** install Python 3.12, then double-click `run.bat`.
+- **From source:** install Python 3.12, then double-click `run.bat` (Windows) or run `python3 main.py` after `pip install -r requirements.txt` (macOS).
 
 ### Controls
 Hover a module for ◀ ⧉ ▶ ⚙ buttons. Right-click for the menu.
@@ -50,9 +51,10 @@ App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE
 
 ### 執行
 - **Windows 安裝程式（推薦）：**從 Releases 下載 `NoMeterWhat-Setup-x.y.z.exe` 並執行，按 Next → Finish 即可。若 Windows 跳出警告，點「其他資訊 → 仍要執行」（沒有付費數位簽章）。保持勾選「NMW Sender」就會一併安裝 DAW 插件。
+- **macOS：**從 Releases 下載 `NoMeterWhat-mac-arm64-x.y.z.dmg`（Apple Silicon）或 `…-x86_64-…dmg`（Intel）。詳見 `README_Mac.txt`（量系統聲音需要 BlackHole）。
 - **免安裝版：**下載 `NMWMeter-win64.zip`，解壓縮後執行 `NMWMeter.exe`。
 - 純文字說明：[`README.txt`](README.txt)。使用說明書：在程式上按右鍵 →「使用說明」，或 [`docs/NMW_Manual_zh.html`](docs/NMW_Manual_zh.html) / [`docs/NMW_Manual_en.html`](docs/NMW_Manual_en.html)。
-- **從原始碼：**安裝 Python 3.12，連點兩下 `run.bat`。
+- **從原始碼：**安裝 Python 3.12，Windows 連點兩下 `run.bat`；Mac 先 `pip install -r requirements.txt` 再執行 `python3 main.py`。
 
 ### 操作
 滑鼠移到模組上會出現 ◀ ⧉ ▶ ⚙ 按鈕，按右鍵開選單。

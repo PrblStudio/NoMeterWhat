@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QWidget, QGridLayout, QHBoxLayout, QToolButton, Q
                                QMenu, QSizeGrip, QVBoxLayout, QApplication, QFileDialog)
 
 from . import appbar, dsp
+from .platform_util import IS_MAC, open_path
 from .recorder import Recorder, default_folder
 from .base import Context, qc
 from .capture import AudioEngine, Frame
@@ -239,7 +240,7 @@ class MainWindow(QWidget):
             return
         scr = self.screen() or QApplication.primaryScreen()
         dpr = float(scr.devicePixelRatio())
-        g = scr.geometry()
+        g = scr.availableGeometry() if IS_MAC else scr.geometry()   # macOS: stay below the menu bar
         h = int(self.settings.data.get("dock_height", BAR_DEFAULT_H))
         rc = appbar.dock_top(int(self.winId()), int(g.x() * dpr), int(g.y() * dpr),
                              int(g.width() * dpr), int(h * dpr))
@@ -610,8 +611,8 @@ class MainWindow(QWidget):
     def open_manual(self, lang="zh"):
         try:
             from .app import resource_path
-            os.startfile(resource_path(os.path.join("docs", "NMW_Manual_%s.html" % lang)))   # 只有 Windows 有
-        except (OSError, AttributeError, ImportError):
+            open_path(resource_path(os.path.join("docs", "NMW_Manual_%s.html" % lang)))
+        except ImportError:
             pass
 
     def open_record_folder(self):
@@ -619,9 +620,9 @@ class MainWindow(QWidget):
         folder = self.recorder.folder
         try:
             os.makedirs(folder, exist_ok=True)
-            os.startfile(folder)                       # 只有 Windows 有
-        except (OSError, AttributeError):
+        except OSError:
             pass
+        open_path(folder)
 
     def toggle_pause(self):
         self.paused = not self.paused
