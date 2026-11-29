@@ -32,7 +32,7 @@ th{background:var(--code)}
 <body><div class="wrap">
 <header>
 <h1>NoMeterWhat User Manual</h1>
-<p class="tag">Meters, no matter what. · by Prbl Studio · v1.0.0 · <a href="NMW_Manual_zh.html">繁體中文</a></p>
+<p class="tag">Meters, no matter what. · by Prbl Studio · v1.2.0 · <a href="NMW_Manual_zh.html">繁體中文</a></p>
 </header>
 
 <nav><strong>Contents</strong>
@@ -252,15 +252,20 @@ th{background:var(--code)}
 <ol>
 <li>Open <code>NoMeterWhat-mac-….dmg</code> and drag NoMeterWhat into Applications. Use the <code>arm64</code> build on Apple Silicon (M1 and later) and the <code>x86_64</code> build on Intel Macs.</li>
 <li>First launch: right-click the app, then Open, then Open again. (The app is not signed with a paid Apple certificate.) If it is blocked, go to System Settings, Privacy &amp; Security, and click "Open Anyway".</li>
-<li>Allow the Microphone permission when asked (macOS treats every audio input as a microphone; the app does not record your voice).</li>
+<li>Allow the permission (system audio or microphone) if asked. The app only draws the meters and records nothing unless you press record.</li>
 </ol>
-<h3>Measuring system audio</h3>
-<p>macOS has no built-in system-audio capture, so you need the free <strong>BlackHole 2ch</strong> (existential.audio/blackhole):</p>
+<h3>Measuring system audio (macOS 14.2 or later, no BlackHole needed)</h3>
 <ol>
-<li>Install BlackHole 2ch.</li>
+<li>Keep the source on "Auto" (or choose "System audio").</li>
+<li>Allow the permission prompt the first time. If it does not appear or the meters stay still: System Settings, Privacy &amp; Security, "Screen &amp; System Audio Recording", and under "System Audio Recording Only" switch NoMeterWhat on, then restart the app.</li>
+<li>Play music and the meters move. Your output device and volume keys are untouched.</li>
+</ol>
+<h3>macOS 14.1 or older, or if the above does not work: BlackHole</h3>
+<p>Install the free <strong>BlackHole 2ch</strong> (existential.audio/blackhole):</p>
+<ol>
 <li>Open Audio MIDI Setup, click + at the bottom left, Create Multi-Output Device, and tick both your speakers/headphones and BlackHole 2ch.</li>
 <li>System Settings, Sound, Output: choose that Multi-Output Device.</li>
-<li>Keep the NoMeterWhat source on "Auto"; it picks BlackHole automatically.</li>
+<li>In NoMeterWhat choose "BlackHole 2ch (input)" as the source.</li>
 </ol>
 <div class="note">With a Multi-Output Device the Mac volume keys stop working; use your player's own volume instead.</div>
 <h3>With a DAW</h3>

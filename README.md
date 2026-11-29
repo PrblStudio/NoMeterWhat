@@ -3,7 +3,7 @@
 **Meters, no matter what.** A real-time audio analyzer for **Windows and macOS** that sits as a thin bar at the top of your screen.
 **不管怎樣，先推爆。** 固定在螢幕上方的即時音訊分析工具（Windows ／ macOS）。
 
-by Prbl Studio · v1.1.0 · [Releases / 下載](../../releases/latest)
+by Prbl Studio · v1.2.0 · [Releases / 下載](../../releases/latest)
 
 ---
 
@@ -36,7 +36,7 @@ Hover a module for ◀ ⧉ ▶ ⚙ buttons. Right-click for the menu.
 
 ### Windows vs macOS
 - **Windows** measures whatever your speakers/headphones play, no setup needed. Docking reserves screen space, so other windows stay below the bar.
-- **macOS** has no built-in system-audio capture. Install the free [BlackHole 2ch](https://existential.audio/blackhole/) and create a Multi-Output Device (see `README_Mac.txt`), or use the DAW plugin, which needs nothing extra. Docking pins the bar below the menu bar, but macOS does not push other windows down.
+- **macOS 14.2+** measures the system audio directly through a built-in Core Audio tap, with no BlackHole (allow the permission prompt once). On older macOS, use the free [BlackHole 2ch](https://existential.audio/blackhole/) (see `README_Mac.txt`), or the DAW plugin, which needs nothing extra. Docking pins the bar below the menu bar, but macOS does not push other windows down.
 - The macOS build is not signed with a paid Apple certificate, so the first launch needs *right-click → Open*.
 
 ### Use with a DAW (e.g. Ableton Live with ASIO)
@@ -48,7 +48,7 @@ Python 3.12 and `pip install -r requirements.txt`, then `python main.py` (Window
 ### Build
 - Windows: `build_all.bat` (app + plugin) or `build_exe.bat` / `plugin\build_plugin.bat` separately.
 - macOS: `bash build_mac.sh` (app, plugin and `.dmg`; needs Xcode command line tools and CMake).
-- GitHub Actions builds everything (Windows installer, zips, Mac dmgs) when you push a tag like `v1.1.0`.
+- GitHub Actions builds everything (Windows installer, zips, Mac dmgs) when you push a tag like `v1.2.0`.
 
 ### License
 App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE`). Third-party notices: `THIRD_PARTY_NOTICES.md`. VST is a registered trademark of Steinberg Media Technologies GmbH.
@@ -84,7 +84,7 @@ App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE
 
 ### Windows 與 macOS 的差別
 - **Windows**：播放什麼就量什麼，不需要額外設定。固定在上方時會保留螢幕空間，其他視窗停在它下面。
-- **macOS**：沒有內建的系統聲音擷取，需要安裝免費的 [BlackHole 2ch](https://existential.audio/blackhole/) 並建立「多重輸出裝置」（見 `README_Mac.txt`），或改用 DAW 插件（不需要額外安裝）。固定在上方時會停在選單列下方，但 macOS 不會把其他視窗往下推。
+- **macOS 14.2 以上**：內建 Core Audio 擷取，直接量系統聲音，不需要 BlackHole（第一次允許權限即可）。較舊的 macOS 請用免費的 [BlackHole 2ch](https://existential.audio/blackhole/)（見 `README_Mac.txt`），或改用 DAW 插件（不需要額外安裝）。固定在上方時會停在選單列下方，但 macOS 不會把其他視窗往下推。
 - Mac 版沒有 Apple 付費簽章，第一次開啟要「右鍵 → 打開」。
 
 ### 搭配 DAW（例如使用 ASIO 的 Ableton Live）
@@ -96,7 +96,7 @@ Python 3.12，`pip install -r requirements.txt` 之後執行 `python main.py`（
 ### 編譯
 - Windows：`build_all.bat`（程式＋插件），或分別執行 `build_exe.bat`、`plugin\build_plugin.bat`。
 - macOS：`bash build_mac.sh`（程式、插件、`.dmg`；需要 Xcode 命令列工具與 CMake）。
-- 推送 `v1.1.0` 這類標籤時，GitHub Actions 會自動編譯全部（Windows 安裝程式、zip、Mac dmg）。
+- 推送 `v1.2.0` 這類標籤時，GitHub Actions 會自動編譯全部（Windows 安裝程式、zip、Mac dmg）。
 
 ### 授權
 主程式：MIT（見 `LICENSE`）。插件（`plugin/`）：AGPL-3.0-only（見 `plugin/LICENSE`）。第三方授權：`THIRD_PARTY_NOTICES.md`。VST 是 Steinberg Media Technologies GmbH 的註冊商標。

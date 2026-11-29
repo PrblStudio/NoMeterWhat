@@ -27,3 +27,14 @@ def shm_path() -> str:
     if p:
         return p
     return "/tmp/NMWAudio_v1.shm" if IS_MAC else "/dev/shm/NMWAudio_v1"
+
+
+def mac_version():
+    """macOS version as a tuple like (14, 4, 1); (0,) elsewhere."""
+    if not IS_MAC:
+        return (0,)
+    try:
+        import platform
+        return tuple(int(x) for x in platform.mac_ver()[0].split(".") if x.isdigit()) or (0,)
+    except Exception:
+        return (0,)

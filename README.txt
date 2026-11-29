@@ -1,5 +1,5 @@
 ==========================================================
- NoMeterWhat v1.1.0  -  Meters, no matter what.
+ NoMeterWhat v1.2.0  -  Meters, no matter what.
  by Prbl Studio
 ==========================================================
 

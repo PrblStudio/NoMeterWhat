@@ -32,7 +32,7 @@ th{background:var(--code)}
 <body><div class="wrap">
 <header>
 <h1>NoMeterWhat 使用說明書</h1>
-<p class="tag">Meters, no matter what. · by Prbl Studio · v1.0.0 · <a href="NMW_Manual_en.html">English</a></p>
+<p class="tag">Meters, no matter what. · by Prbl Studio · v1.2.0 · <a href="NMW_Manual_en.html">English</a></p>
 </header>
 
 <nav><strong>目錄</strong>
@@ -252,15 +252,20 @@ th{background:var(--code)}
 <ol>
 <li>開啟 <code>NoMeterWhat-mac-….dmg</code>，把 NoMeterWhat 拖進 Applications。Apple Silicon（M1 以後）用 <code>arm64</code> 版，Intel Mac 用 <code>x86_64</code> 版。</li>
 <li>第一次開啟：對程式按右鍵 → 打開 → 再按「打開」。（程式沒有 Apple 的付費簽章。）被擋的話到「系統設定 → 隱私權與安全性」按「仍要打開」。</li>
-<li>詢問麥克風權限時按允許（Mac 把所有音訊輸入都視為麥克風，程式不會錄你的聲音）。</li>
+<li>第一次開啟若詢問權限（系統音訊或麥克風），請按允許。程式只用來畫表，不錄音，除非你按錄音。</li>
 </ol>
-<h3>量系統聲音</h3>
-<p>Mac 沒有內建的系統聲音擷取，需要免費的 <strong>BlackHole 2ch</strong>（existential.audio/blackhole）：</p>
+<h3>量系統聲音（macOS 14.2 以上，不需要 BlackHole）</h3>
 <ol>
-<li>安裝 BlackHole 2ch。</li>
+<li>音訊來源保持「自動選擇」（或選「系統聲音」）。</li>
+<li>第一次會跳出權限視窗，按「允許」。若沒有跳出，或畫面一直不動：到「系統設定 → 隱私權與安全性 → 螢幕與系統音訊錄製」，在「僅系統音訊錄製」區把 NoMeterWhat 打開，然後重新開啟程式。</li>
+<li>播放音樂，畫面就會動。不用改輸出裝置，音量鍵照常使用。</li>
+</ol>
+<h3>macOS 14.1 以下，或上面的方式無法使用時：BlackHole</h3>
+<p>安裝免費的 <strong>BlackHole 2ch</strong>（existential.audio/blackhole）：</p>
+<ol>
 <li>開「音訊 MIDI 設定」→ 左下角 + → 建立「多重輸出裝置」，同時勾選你的喇叭／耳機和 BlackHole 2ch。</li>
 <li>系統設定 → 聲音 → 輸出，選這個多重輸出裝置。</li>
-<li>NoMeterWhat 的音訊來源保持「自動選擇」，會自動使用 BlackHole。</li>
+<li>NoMeterWhat 的音訊來源選「BlackHole 2ch（輸入）」。</li>
 </ol>
 <div class="note">使用多重輸出裝置時，Mac 的音量鍵會失效，請改用播放軟體本身的音量。</div>
 <h3>搭配 DAW</h3>

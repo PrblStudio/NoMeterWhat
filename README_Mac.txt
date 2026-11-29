@@ -12,15 +12,23 @@
      （程式沒有 Apple 的付費簽章，所以第一次要這樣開。）
      如果還是被擋：系統設定 -> 隱私權與安全性 -> 往下找到
      「NoMeterWhat 已被阻擋」-> 按「仍要打開」。
-  3. 第一次開啟會詢問「麥克風」權限，請按允許。
-     （Mac 把所有音訊輸入都算作麥克風，程式不會錄你的聲音。）
+  3. 第一次開啟可能會詢問權限（系統音訊或麥克風），請按允許。
+     （程式只用來畫表，不會錄音，除非你按錄音。）
 
-量系統聲音（Mac 沒有內建功能，需要 BlackHole）
+量系統聲音（macOS 14.2 以上，不需要 BlackHole）
+  1. 開 NoMeterWhat，音訊來源保持「自動選擇」（或選「系統聲音」）。
+  2. 第一次會跳出權限視窗，請按「允許」。
+     若沒有跳出、或畫面一直不動：系統設定 -> 隱私權與安全性 ->
+     「螢幕與系統音訊錄製」-> 在「僅系統音訊錄製」區把 NoMeterWhat 打開，
+     然後重新開啟 NoMeterWhat。
+  3. 播放音樂，畫面就會動。不需要改任何輸出裝置，音量鍵也照常使用。
+
+量系統聲音（macOS 14.1 以下，或上面的方式無法使用時：用 BlackHole）
   1. 安裝免費的 BlackHole 2ch：https://existential.audio/blackhole/
   2. 開「音訊 MIDI 設定」(Audio MIDI Setup) -> 左下角 + -> 建立「多重輸出裝置」，
      同時勾選你的喇叭／耳機 和 BlackHole 2ch。
   3. 系統設定 -> 聲音 -> 輸出，選剛建立的「多重輸出裝置」。
-  4. 開 NoMeterWhat，音訊來源保持「自動選擇」（會自動使用 BlackHole）。
+  4. 開 NoMeterWhat，音訊來源選 BlackHole 2ch（輸入）。
   註：用多重輸出裝置時，Mac 的音量鍵會失效，請用播放軟體的音量調整。
 
 搭配 DAW（Ableton / Logic 等）
@@ -48,15 +56,23 @@ Install
      (The app is not signed with a paid Apple certificate, so the first launch
      needs this.) If it is still blocked: System Settings -> Privacy & Security
      -> scroll down -> "NoMeterWhat was blocked" -> Open Anyway.
-  3. Allow the Microphone permission when asked. macOS treats every audio input
-     as a microphone; the app does not record your voice.
+  3. Allow the permission (system audio or microphone) when asked. The app only
+     draws the meters and records nothing unless you press record.
 
-Measuring system audio (macOS has no built-in way; you need BlackHole)
+Measuring system audio (macOS 14.2 or later, no BlackHole needed)
+  1. Open NoMeterWhat and keep the source on "Auto" (or choose "System audio").
+  2. Allow the permission prompt the first time. If it does not appear, or the
+     meters stay still: System Settings -> Privacy & Security ->
+     "Screen & System Audio Recording" -> under "System Audio Recording Only"
+     switch NoMeterWhat on, then restart NoMeterWhat.
+  3. Play music and the meters move. Your output device and volume keys are untouched.
+
+Measuring system audio (macOS 14.1 or older, or if the above does not work: BlackHole)
   1. Install the free BlackHole 2ch: https://existential.audio/blackhole/
   2. Open Audio MIDI Setup -> "+" at the bottom left -> Create Multi-Output Device,
      tick both your speakers/headphones and BlackHole 2ch.
   3. System Settings -> Sound -> Output: choose that Multi-Output Device.
-  4. In NoMeterWhat keep the source on "Auto" (it picks BlackHole automatically).
+  4. In NoMeterWhat choose BlackHole 2ch (input) as the source.
   Note: with a Multi-Output Device the Mac volume keys stop working; use the
   volume control of your player instead.
 

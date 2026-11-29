@@ -27,7 +27,10 @@ try:
 except Exception:
     sd = None
 
-from .platform_util import IS_WIN, shm_path
+import os
+import subprocess
+
+from .platform_util import IS_WIN, IS_MAC, mac_version, shm_path
 
 # 常見的虛擬音訊裝置（macOS 沒有內建的系統聲音擷取，要靠它們）
 _VIRTUAL_HINTS = ("blackhole", "loopback", "soundflower", "vb-cable", "multi-output", "ishowu")
@@ -41,6 +44,28 @@ PLUGIN_CAPACITY = 65536                # 插件端環狀暫存區的長度（fra
 PLUGIN_HEADER = 32
 PLUGIN_SIZE = PLUGIN_HEADER + PLUGIN_CAPACITY * 2 * 4
 _HEADER_FMT = "<8sIIQII"               # magic, 取樣率, 聲道數, 寫入位置, 容量, 保留
+
+
+TAP_HELPER = "nmwtap"                  # macOS 14.2+: small native program that taps the system audio
+TAP_MIN_MAC = (14, 2)
+
+
+def _tap_helper_path():
+    """Path of the nmwtap helper (next to the app resources, or NMW_TAP_HELPER), or None."""
+    p = os.environ.get("NMW_TAP_HELPER")
+    cands = [p] if p else []
+    base = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cands += [os.path.join(base, TAP_HELPER),
+              os.path.join(os.path.dirname(sys.executable), TAP_HELPER),
+              os.path.join(base, "macos", TAP_HELPER)]
+    for c in cands:
+        if c and os.path.isfile(c):
+            return c
+    return None
+
+
+def tap_supported() -> bool:
+    return IS_MAC and mac_version() >= TAP_MIN_MAC and _tap_helper_path() is not None
 
 
 class Source:
@@ -112,6 +137,8 @@ class AudioEngine:
         self._plugin_stop = threading.Event()
         self._plugin_opener = plugin_opener or _default_plugin_opener
         self._sd_stream = None
+        self._tap_proc = None
+        self._tap_thread = None
 
     # ============================================================
     # 音源清單
@@ -145,7 +172,9 @@ class AudioEngine:
 
     def _list_sources_sd(self):
         """macOS / Linux: every input device. Virtual devices (BlackHole etc.) carry system audio."""
-        sources = [Source("default", "自動選擇（優先使用 BlackHole 等虛擬裝置）", "default")]
+        sources = [Source("default", "自動選擇（優先使用系統聲音，其次 BlackHole）", "default")]
+        if tap_supported():
+            sources.append(Source("system", "系統聲音（macOS 內建，不需要 BlackHole）", "system"))
         try:
             for d in sd.query_devices():
                 if int(d.get("max_input_channels", 0)) > 0:
@@ -192,6 +221,8 @@ class AudioEngine:
     def _open_source(self, source_id: str):
         if source_id == "plugin":
             self._open_plugin()
+        elif source_id == "system" or (source_id == "default" and not IS_WIN and tap_supported()):
+            self._open_system(source_id)
         else:
             self._open_device(source_id)
 
@@ -203,6 +234,7 @@ class AudioEngine:
             except Exception:
                 pass
             self._stream = None
+        self._close_tap()
         if self._sd_stream is not None:
             try:
                 self._sd_stream.stop()
@@ -262,6 +294,92 @@ class AudioEngine:
                         and not info.get("isLoopbackDevice", False)):
                     return info
         raise DeviceNotFound(name)
+
+    # ---- macOS 系統聲音（Core Audio process tap，由 nmwtap 小程式負責）----
+    def _open_system(self, source_id: str):
+        helper = _tap_helper_path()
+        if not (IS_MAC and mac_version() >= TAP_MIN_MAC) and not os.environ.get("NMW_TAP_HELPER"):
+            raise RuntimeError("「系統聲音」需要 macOS 14.2 以上。請改用 BlackHole 或 DAW 插件。")
+        if helper is None:
+            raise RuntimeError("找不到 nmwtap 小程式。請改用 BlackHole 或 DAW 插件。")
+        try:
+            os.chmod(helper, 0o755)
+        except OSError:
+            pass
+        try:
+            proc = subprocess.Popen([helper], stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
+        except OSError as e:
+            raise RuntimeError(f"無法啟動 nmwtap：{e}")
+        self._tap_proc = proc
+        self.device_name = "System audio"
+        self.state = "waiting"
+        self.message = "等待系統聲音授權…（請在跳出的視窗按允許）"
+        self._tap_thread = threading.Thread(target=self._tap_loop, args=(proc,), daemon=True)
+        self._tap_thread.start()
+
+    def _tap_loop(self, proc):
+        out = proc.stdout
+        try:
+            header = b""
+            while not header.endswith(b"\n") and len(header) < 64:
+                ch = out.read(1)
+                if not ch:
+                    break
+                header += ch
+            parts = header.split()
+            if len(parts) < 3 or parts[0] != b"NMWTAP1":
+                if self._tap_proc is proc:
+                    err = b""
+                    try:
+                        err = proc.stderr.read() or b""
+                    except Exception:
+                        pass
+                    text = err.decode("utf-8", "replace").strip().replace("NMWTAP-ERROR: ", "")
+                    self.state = "error"
+                    self.message = ("系統聲音無法使用：" + (text or "nmwtap 沒有回應")
+                                    + "\n可到 系統設定 > 隱私權與安全性 > 螢幕與系統音訊錄製，允許 NoMeterWhat；或改用 BlackHole。")
+                return
+            self._set_rate(int(parts[1]))
+            self.state = "ok"
+            self.message = ""
+            leftover = b""
+            while self._tap_proc is proc:
+                chunk = out.read(8192)
+                if not chunk:
+                    break
+                data = leftover + chunk
+                usable = len(data) - (len(data) % 8)
+                leftover = data[usable:]
+                if usable:
+                    a = np.frombuffer(data[:usable], dtype="<f4").reshape(-1, 2)
+                    self._write(a[:, 0].copy(), a[:, 1].copy())
+            if self._tap_proc is proc:
+                self.state = "error"
+                self.message = "系統聲音中斷（nmwtap 已結束）。可重新選擇音訊來源。"
+        except Exception as e:
+            if self._tap_proc is proc:
+                self.state = "error"
+                self.message = f"系統聲音錯誤：{e}"
+
+    def _close_tap(self):
+        proc, self._tap_proc = self._tap_proc, None
+        if proc is not None:
+            try:
+                proc.terminate()
+                proc.wait(timeout=1.0)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+            for f in (proc.stdout, proc.stderr):
+                try:
+                    f.close()
+                except Exception:
+                    pass
+        th, self._tap_thread = self._tap_thread, None
+        if th is not None:
+            th.join(timeout=1.0)
 
     def _open_device_sd(self, source_id: str):
         if sd is None:
