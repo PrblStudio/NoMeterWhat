@@ -32,6 +32,10 @@
   2. 把 NMW Sender 放在 Master 軌道的最後面。
   3. NoMeterWhat 設定 -> 音訊來源 選「DAW 插件」。
 
+更新到新版
+  不需要先刪除舊版：先關閉 NoMeterWhat，執行新的 Setup.exe 一路 Next 就會覆蓋更新，
+  設定和錄音都會保留。免安裝版：刪掉舊資料夾，解壓縮新的 zip。
+
 解除安裝
   設定 -> 應用程式 -> NoMeterWhat -> 解除安裝。
 
@@ -66,6 +70,11 @@ With a DAW (Ableton etc. using ASIO)
   1. Tick NMW Sender during setup, then rescan plug-ins in the DAW.
   2. Put NMW Sender last on the Master track.
   3. In NoMeterWhat Settings -> audio source, choose "DAW Plugin".
+
+Updating
+  No need to uninstall first: quit NoMeterWhat and run the new Setup.exe; it
+  updates in place and keeps your settings and recordings. Portable: delete the
+  old folder and unzip the new zip.
 
 Uninstall
   Settings -> Apps -> NoMeterWhat -> Uninstall.

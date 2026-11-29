@@ -1,57 +1,9 @@
 # NoMeterWhat
 
-**Meters, no matter what.** A real-time audio analyzer for **Windows and macOS** that sits as a thin bar at the top of your screen.
 **不管怎樣，先推爆。** 固定在螢幕上方的即時音訊分析工具（Windows ／ macOS）。
+**Meters, no matter what.** A real-time audio analyzer for **Windows and macOS** that sits as a thin bar at the top of your screen.
 
-by Prbl Studio · v1.2.0 · [Releases / 下載](../../releases/latest)
-
----
-
-## English
-
-### Download
-Get the latest files from [**Releases**](../../releases/latest).
-
-| Your system | Download | Notes |
-|---|---|---|
-| Windows 10 / 11 | `NoMeterWhat-Setup-x.y.z.exe` | Next → Finish. Also installs the DAW plugin (VST3). SmartScreen may warn: *More info → Run anyway* (not code-signed). |
-| Windows, no install | `NMWMeter-win64.zip` | Unzip, run `NMWMeter.exe`. |
-| Mac, Apple Silicon (M1 and later) | `NoMeterWhat-mac-arm64-x.y.z.dmg` | Drag to Applications. First launch: right-click → Open. |
-| Mac, Intel | `NoMeterWhat-mac-x86_64-x.y.z.dmg` | Same as above. |
-| DAW plugin only (Windows) | `NMWSender-vst3-win64.zip` | Copy the whole `NMWSender.vst3` folder to `C:\Program Files\Common Files\VST3`. |
-
-Instructions: [`README.txt`](README.txt) (Windows), [`README_Mac.txt`](README_Mac.txt) (macOS), user manual [English](docs/NMW_Manual_en.html) / [中文](docs/NMW_Manual_zh.html) (also in the app: right-click → manual).
-
-### Features
-- **Spectrogram** (horizontal / vertical, adjustable FFT), **Spectrum** (L/R or M/S, loudest-frequency readout, target curve overlay), **Waveform** (frequency-colored), **Oscilloscope** (with pitch tracking), **Stereometer** (scaled / linear / Lissajous, balance and width bars), **VU meter**.
-- **Loudness**: Momentary / Short-term / Integrated LUFS (ITU-R BS.1770), LRA, RMS, sample peak and True Peak (4x oversampled).
-- Any audio source: system output (Windows loopback), input devices, or a DAW via the **NMW Sender** plugin (VST3 on Windows and Mac, AU on Mac; works with ASIO).
-- Docks to the top of the screen at full width, always on top; or use it as a normal / frameless window. Pop out any module into its own window, reorder or hide modules, 2×2 layout.
-- Record the last 10 s / 60 s, or record directly, to 32-bit float WAV.
-- Three color themes plus a custom 6-color theme.
-
-### Controls
-Hover a module for ◀ ⧉ ▶ ⚙ buttons. Right-click for the menu.
-`Space` pause · `R` start/stop recording · `1` save last 10 s · `2` save last 60 s · `F11` frameless (when not docked).
-
-### Windows vs macOS
-- **Windows** measures whatever your speakers/headphones play, no setup needed. Docking reserves screen space, so other windows stay below the bar.
-- **macOS 14.2+** measures the system audio directly through a built-in Core Audio tap, with no BlackHole (allow the permission prompt once). On older macOS, use the free [BlackHole 2ch](https://existential.audio/blackhole/) (see `README_Mac.txt`), or the DAW plugin, which needs nothing extra. Docking pins the bar below the menu bar, but macOS does not push other windows down.
-- The macOS build is not signed with a paid Apple certificate, so the first launch needs *right-click → Open*.
-
-### Use with a DAW (e.g. Ableton Live with ASIO)
-Loopback cannot hear ASIO audio. Install **NMW Sender** (see [`plugin/README.md`](plugin/README.md)), put it last on the Master track, then choose **DAW Plugin** as the source in Settings.
-
-### Run from source
-Python 3.12 and `pip install -r requirements.txt`, then `python main.py` (Windows: double-click `run.bat`).
-
-### Build
-- Windows: `build_all.bat` (app + plugin) or `build_exe.bat` / `plugin\build_plugin.bat` separately.
-- macOS: `bash build_mac.sh` (app, plugin and `.dmg`; needs Xcode command line tools and CMake).
-- GitHub Actions builds everything (Windows installer, zips, Mac dmgs) when you push a tag like `v1.2.0`.
-
-### License
-App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE`). Third-party notices: `THIRD_PARTY_NOTICES.md`. VST is a registered trademark of Steinberg Media Technologies GmbH.
+by Prbl Studio · v1.2.0 · [下載 / Releases](../../releases/latest)
 
 ---
 
@@ -69,6 +21,14 @@ App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE
 | 只要 DAW 插件（Windows） | `NMWSender-vst3-win64.zip` | 把整個 `NMWSender.vst3` 資料夾複製到 `C:\Program Files\Common Files\VST3`。 |
 
 說明文件：[`README.txt`](README.txt)（Windows）、[`README_Mac.txt`](README_Mac.txt)（macOS）、使用說明書 [中文](docs/NMW_Manual_zh.html) / [English](docs/NMW_Manual_en.html)（程式內按右鍵也能開）。
+
+### 更新到新版
+**不需要先刪除舊版，直接用新版蓋過去就好，設定和錄音都會保留。**
+- **Windows 安裝程式：**先關閉 NoMeterWhat，下載新的 `NoMeterWhat-Setup-x.y.z.exe` 執行，一路 Next 就會覆蓋更新。
+- **Windows 免安裝版：**關閉程式，刪掉舊資料夾，解壓縮新的 zip。
+- **Mac：**先結束 NoMeterWhat（選單列 → 結束），開啟新的 `.dmg`，把 NoMeterWhat 拖進 Applications，出現提示時選「取代」。第一次開啟新版可能要再「右鍵 → 打開」，系統音訊權限也可能要重新允許一次。
+- **DAW 插件：**更新時一併覆蓋；Windows 安裝程式會自動處理。Mac 請把 `Plugins` 資料夾的新檔案複製過去取代舊的，DAW 重新掃描。
+- 你的設定檔不會被動到（Windows：`%APPDATA%\NMWMeter`，Mac：`~/Library/Application Support/NMWMeter`）。
 
 ### 功能
 - **頻譜圖**（橫向／直向，可調 FFT）、**頻譜**（L/R 或 M/S、最響頻率、目標曲線）、**波形**（依頻段上色）、**示波器**（含音高偵測）、**立體聲**（Scaled / Linear / Lissajous，附左右平衡與寬度條）、**VU 表**。
@@ -100,3 +60,59 @@ Python 3.12，`pip install -r requirements.txt` 之後執行 `python main.py`（
 
 ### 授權
 主程式：MIT（見 `LICENSE`）。插件（`plugin/`）：AGPL-3.0-only（見 `plugin/LICENSE`）。第三方授權：`THIRD_PARTY_NOTICES.md`。VST 是 Steinberg Media Technologies GmbH 的註冊商標。
+
+---
+
+## English
+
+### Download
+Get the latest files from [**Releases**](../../releases/latest).
+
+| Your system | Download | Notes |
+|---|---|---|
+| Windows 10 / 11 | `NoMeterWhat-Setup-x.y.z.exe` | Next → Finish. Also installs the DAW plugin (VST3). SmartScreen may warn: *More info → Run anyway* (not code-signed). |
+| Windows, no install | `NMWMeter-win64.zip` | Unzip, run `NMWMeter.exe`. |
+| Mac, Apple Silicon (M1 and later) | `NoMeterWhat-mac-arm64-x.y.z.dmg` | Drag to Applications. First launch: right-click → Open. |
+| Mac, Intel | `NoMeterWhat-mac-x86_64-x.y.z.dmg` | Same as above. |
+| DAW plugin only (Windows) | `NMWSender-vst3-win64.zip` | Copy the whole `NMWSender.vst3` folder to `C:\Program Files\Common Files\VST3`. |
+
+Instructions: [`README.txt`](README.txt) (Windows), [`README_Mac.txt`](README_Mac.txt) (macOS), user manual [English](docs/NMW_Manual_en.html) / [中文](docs/NMW_Manual_zh.html) (also in the app: right-click → manual).
+
+### Updating
+**No need to uninstall first: install the new version over the old one. Your settings and recordings are kept.**
+- **Windows installer:** quit NoMeterWhat, run the new `NoMeterWhat-Setup-x.y.z.exe`, and click Next all the way; it updates in place.
+- **Windows portable:** quit the app, delete the old folder, unzip the new zip.
+- **Mac:** quit NoMeterWhat (menu bar → Quit), open the new `.dmg`, drag NoMeterWhat into Applications and choose Replace. You may need *right-click → Open* again on first launch and allow the system-audio permission again.
+- **DAW plugin:** overwrite it too (the Windows installer does this for you). On Mac copy the new files from the `Plugins` folder over the old ones, then rescan in your DAW.
+- Your settings are untouched (Windows: `%APPDATA%\NMWMeter`, Mac: `~/Library/Application Support/NMWMeter`).
+
+### Features
+- **Spectrogram** (horizontal / vertical, adjustable FFT), **Spectrum** (L/R or M/S, loudest-frequency readout, target curve overlay), **Waveform** (frequency-colored), **Oscilloscope** (with pitch tracking), **Stereometer** (scaled / linear / Lissajous, balance and width bars), **VU meter**.
+- **Loudness**: Momentary / Short-term / Integrated LUFS (ITU-R BS.1770), LRA, RMS, sample peak and True Peak (4x oversampled).
+- Any audio source: system output (Windows loopback), input devices, or a DAW via the **NMW Sender** plugin (VST3 on Windows and Mac, AU on Mac; works with ASIO).
+- Docks to the top of the screen at full width, always on top; or use it as a normal / frameless window. Pop out any module into its own window, reorder or hide modules, 2×2 layout.
+- Record the last 10 s / 60 s, or record directly, to 32-bit float WAV.
+- Three color themes plus a custom 6-color theme.
+
+### Controls
+Hover a module for ◀ ⧉ ▶ ⚙ buttons. Right-click for the menu.
+`Space` pause · `R` start/stop recording · `1` save last 10 s · `2` save last 60 s · `F11` frameless (when not docked).
+
+### Windows vs macOS
+- **Windows** measures whatever your speakers/headphones play, no setup needed. Docking reserves screen space, so other windows stay below the bar.
+- **macOS 14.2+** measures the system audio directly through a built-in Core Audio tap, with no BlackHole (allow the permission prompt once). On older macOS, use the free [BlackHole 2ch](https://existential.audio/blackhole/) (see `README_Mac.txt`), or the DAW plugin, which needs nothing extra. Docking pins the bar below the menu bar, but macOS does not push other windows down.
+- The macOS build is not signed with a paid Apple certificate, so the first launch needs *right-click → Open*.
+
+### Use with a DAW (e.g. Ableton Live with ASIO)
+Loopback cannot hear ASIO audio. Install **NMW Sender** (see [`plugin/README.md`](plugin/README.md)), put it last on the Master track, then choose **DAW Plugin** as the source in Settings.
+
+### Run from source
+Python 3.12 and `pip install -r requirements.txt`, then `python main.py` (Windows: double-click `run.bat`).
+
+### Build
+- Windows: `build_all.bat` (app + plugin) or `build_exe.bat` / `plugin\build_plugin.bat` separately.
+- macOS: `bash build_mac.sh` (app, plugin and `.dmg`; needs Xcode command line tools and CMake).
+- GitHub Actions builds everything (Windows installer, zips, Mac dmgs) when you push a tag like `v1.2.0`.
+
+### License
+App: MIT (see `LICENSE`). Plugin (`plugin/`): AGPL-3.0-only (see `plugin/LICENSE`). Third-party notices: `THIRD_PARTY_NOTICES.md`. VST is a registered trademark of Steinberg Media Technologies GmbH.

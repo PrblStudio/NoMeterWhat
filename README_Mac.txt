@@ -43,6 +43,12 @@
   3. DAW 重新掃描插件，把 NMW Sender 放在 Master 軌道最後面。
   4. NoMeterWhat 設定 -> 音訊來源 選「DAW 插件」。
 
+更新到新版
+  不需要先刪除舊版：先結束 NoMeterWhat（選單列 -> 結束），開啟新的 .dmg，
+  把 NoMeterWhat 拖進 Applications，出現提示時選「取代」。設定會保留。
+  第一次開啟新版可能要再「右鍵 -> 打開」，系統音訊權限也可能要重新允許一次。
+  DAW 插件：把 Plugins 資料夾的新檔案複製過去取代舊的，DAW 重新掃描。
+
 說明書：同資料夾的 NMW_Manual_zh.html（中文）/ NMW_Manual_en.html（英文）。
 設定檔位置：~/Library/Application Support/NMWMeter
 問題回報：請附上 ~/Library/Application Support/NMWMeter/nmwmeter.log
@@ -86,6 +92,13 @@ With a DAW (Ableton / Logic etc.)
        xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/NMWSender.component
   3. Rescan plug-ins, put NMW Sender last on the Master track.
   4. In NoMeterWhat Settings -> audio source, choose "DAW Plugin".
+
+Updating
+  No need to delete the old version: quit NoMeterWhat (menu bar -> Quit), open the
+  new .dmg, drag NoMeterWhat into Applications and choose Replace. Settings are kept.
+  You may need right-click -> Open again on first launch, and to allow the
+  system-audio permission again.
+  DAW plugin: copy the new files from the Plugins folder over the old ones, rescan.
 
 Manuals: NMW_Manual_en.html (English) / NMW_Manual_zh.html (Chinese), same folder.
 Settings: ~/Library/Application Support/NMWMeter
