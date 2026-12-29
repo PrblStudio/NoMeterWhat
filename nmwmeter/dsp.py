@@ -155,19 +155,21 @@ class LoudnessMeter:
         self.sos = k_weighting_sos(self.fs)
         self.zi = [np.zeros((self.sos.shape[0], 2)) for _ in range(2)]
         self.blocks = deque(maxlen=30)       # 最近 3 秒的 100 ms 功率
-        self.acc = 0.0
-        self.acc_n = 0
         self.integ_hist = GatedHistogram(-10.0)
         self.lra_hist = GatedHistogram(-20.0)
-        self.momentary = FLOOR_DB
-        self.short_term = FLOOR_DB
-        self.integrated = None
-        self.lra = None
-        self.n_blocks = 0
-        self.mean_square_hold = 0.0
+        self.reset()
 
     def reset(self):
-        """清掉 Integrated 與 LRA 的累計（濾波器狀態保留）。"""
+        """從下一個樣本重新量測，避免重設前的訊號進入新視窗。"""
+        for state in self.zi:
+            state.fill(0.0)
+        self.blocks.clear()
+        self.acc = 0.0
+        self.acc_n = 0
+        self.n_blocks = 0
+        self.mean_square_hold = 0.0
+        self.momentary = FLOOR_DB
+        self.short_term = FLOOR_DB
         self.integ_hist.reset()
         self.lra_hist.reset()
         self.integrated = None
